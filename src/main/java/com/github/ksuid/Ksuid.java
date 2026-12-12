@@ -42,7 +42,7 @@ public class Ksuid implements Comparable<Ksuid>, Serializable {
                 throw new IllegalArgumentException("ksuid is not expected length of " + TOTAL_BYTES + " bytes");
             }
 
-            ksuidBytes = builder.ksuidBytes;
+            ksuidBytes = Arrays.copyOf(builder.ksuidBytes, TOTAL_BYTES);
             final ByteBuffer byteBuffer = ByteBuffer.wrap(ksuidBytes);
             timestamp = byteBuffer.getInt();
             payload = new byte[PAYLOAD_BYTES];
@@ -53,7 +53,7 @@ public class Ksuid implements Comparable<Ksuid>, Serializable {
             }
 
             timestamp = builder.timestamp;
-            payload = builder.payload;
+            payload = Arrays.copyOf(builder.payload, PAYLOAD_BYTES);
             ksuidBytes = ByteBuffer.allocate(TOTAL_BYTES)
                                    .putInt(timestamp)
                                    .put(payload)
