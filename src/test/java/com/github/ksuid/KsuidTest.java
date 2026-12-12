@@ -93,6 +93,28 @@ public class KsuidTest {
         Ksuid.fromString("aWgEPTl1tmebfsQzFP4bxwgy80W");
     }
 
+    @Test
+    public void ksuidBytesAreCopied() {
+        final byte[] bytes = Hex.hexDecode(KSUID_RAW);
+        final Ksuid ksuid = Ksuid.newBuilder().withKsuidBytes(bytes).build();
+        Arrays.fill(bytes, (byte) 0);
+
+        assertThat(ksuid.toString()).isEqualTo(KSUID_STRING);
+        assertThat(ksuid.asRaw()).isEqualTo(KSUID_RAW);
+        assertThat(ksuid).isEqualTo(KSUIDS[2]).hasSameHashCodeAs(KSUIDS[2]);
+    }
+
+    @Test
+    public void payloadIsCopied() {
+        final byte[] payload = Hex.hexDecode(PAYLOAD_RAW);
+        final Ksuid ksuid = Ksuid.newBuilder().withTimestamp(TIMESTAMP).withPayload(payload).build();
+        Arrays.fill(payload, (byte) 0);
+
+        assertThat(ksuid.getPayload()).isEqualTo(PAYLOAD_RAW);
+        assertThat(ksuid).isEqualTo(KSUIDS[0]).hasSameHashCodeAs(KSUIDS[0]);
+        assertThat(ksuid.compareTo(KSUIDS[0])).isZero();
+    }
+
     @Theory
     public void fromInstant(final Ksuid ksuid) {
         final Instant instant = ksuid.getInstant();

@@ -8,6 +8,7 @@ import org.junit.runner.RunWith;
 
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.util.Arrays;
 
 import static java.time.Instant.now;
 import static java.time.temporal.ChronoUnit.SECONDS;
@@ -71,5 +72,19 @@ public class KsuidGeneratorTest {
     @Test
     public void testGenerate() {
         assertThat(KsuidGenerator.generate()).matches("[0-9a-zA-Z]{27}");
+    }
+
+    @Test
+    public void supplierMayReuseItsArray() {
+        final byte[] buffer = new byte[16];
+        final KsuidGenerator generator = new KsuidGenerator(() -> buffer);
+
+        Arrays.fill(buffer, (byte) 1);
+        final Ksuid first = generator.newKsuid();
+        Arrays.fill(buffer, (byte) 2);
+        final Ksuid second = generator.newKsuid();
+
+        assertThat(first.getPayload()).isEqualTo("01010101010101010101010101010101");
+        assertThat(second.getPayload()).isEqualTo("02020202020202020202020202020202");
     }
 }
