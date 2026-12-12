@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -169,7 +170,7 @@ public class Ksuid implements Comparable<Ksuid>, Serializable {
      * @return KSUID time component string
      */
     public String getTime(final ZoneId zoneId) {
-        return String.format("%1$tF %1$tT %1$tz %1$tZ", getInstant().atZone(zoneId));
+        return String.format(Locale.ROOT, "%1$tF %1$tT %1$tz %1$tZ", getInstant().atZone(zoneId));
     }
 
     /**
@@ -211,7 +212,7 @@ public class Ksuid implements Comparable<Ksuid>, Serializable {
      * @return KSUID inspect formatting string
      */
     public String toInspectString() {
-        return String.format("REPRESENTATION:%n%n  String: %1$s%n     Raw: %2$s%n%nCOMPONENTS:%n%n       Time: %3$s%n  Timestamp: %4$d%n    Payload: %5$s%n",
+        return String.format(Locale.ROOT, "REPRESENTATION:%n%n  String: %1$s%n     Raw: %2$s%n%nCOMPONENTS:%n%n       Time: %3$s%n  Timestamp: %4$d%n    Payload: %5$s%n",
                              toString(), asRaw(), getTime(), Integer.toUnsignedLong(timestamp), getPayload());
     }
 

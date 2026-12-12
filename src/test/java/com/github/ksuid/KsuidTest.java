@@ -17,6 +17,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.IntStream;
 
 import static java.util.stream.Collectors.joining;
@@ -154,6 +155,19 @@ public class KsuidTest {
     @Theory
     public void getTimeInZone(final Ksuid ksuid) {
         assertThat(ksuid.getTime(ZoneId.of("UTC"))).isEqualTo(TIME_UTC);
+    }
+
+    @Test
+    public void timeAndInspectUseAsciiDigitsInAnyLocale() {
+        final Locale defaultLocale = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.forLanguageTag("ar-EG"));
+            final Ksuid ksuid = Ksuid.fromString(KSUID_STRING);
+            assertThat(ksuid.getTime(ZoneId.of("UTC"))).isEqualTo("2017-10-10 04:00:47 +0000 UTC");
+            assertThat(ksuid.toInspectString()).contains("Timestamp: " + TIMESTAMP);
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 
     @Theory
